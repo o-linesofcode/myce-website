@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>myce — coming soon</title>
+  <meta name="description" content="myce is coming soon through spaces near you.">
+  <link rel="icon" type="image/svg+xml" href="assets/bubble-right.svg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #ffffff;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 24px 5vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #000000;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Logo: 641 × 284 artboard from Figma; children positioned as percentages of it */
+    .logo {
+      position: relative;
+      width: min(641px, 86vw);
+      aspect-ratio: 641 / 284;
+      margin: 0;
+    }
+
+    .logo img {
+      position: absolute;
+      display: block;
+      height: auto;
+    }
+
+    .bubble-left  { left: 0;        top: 0;       width: 35.881%; }
+    .bubble-right { left: 64.119%;  top: 0;       width: 35.881%; }
+    .dots-left    { left: 5.616%;   top: 30.986%; width: 34.321%; }
+    .dots-middle  { left: 39.158%;  top: 30.986%; width: 21.529%; }
+    .dots-right   { left: 60.062%;  top: 30.986%; width: 34.321%; }
+    .wordmark     { left: 24.961%;  top: 66.799%; width: 49.922%; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .tagline {
+      margin: min(183px, 24vw) 0 0;
+      font-size: min(32px, 4.2vw);
+      font-weight: 400;
+      line-height: normal;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="logo">
+      <span class="visually-hidden">myce</span>
+      <img class="bubble-left"  src="assets/bubble-left.svg"  alt="">
+      <img class="bubble-right" src="assets/bubble-right.svg" alt="">
+      <img class="dots-left"    src="assets/dots-white.svg"   alt="">
+      <img class="dots-middle"  src="assets/dots-dark.svg"    alt="">
+      <img class="dots-right"   src="assets/dots-white.svg"   alt="">
+      <img class="wordmark"     src="assets/wordmark.svg"     alt="">
+    </h1>
+    <p class="tagline">coming soon through spaces near you........</p>
+  </main>
+</body>
+</html>
