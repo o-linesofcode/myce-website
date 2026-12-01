@@ -54,7 +54,10 @@
     a { color: inherit; }
     h1, h2, h3, p { margin: 0; font-weight: 400; }
 
-    .inner { width: var(--page); margin: 0 auto; position: relative; }
+    /* Centered at any width. Below 1440px the layout shifts left into its empty 120px side padding
+       (never past it), so content stays centered on laptop screens without a sideways scrollbar. */
+    .inner { width: var(--page); margin-left: max(calc((100% - var(--page)) / 2), -120px); position: relative; }
+    @media (min-width: 1200px) and (max-width: 1439px) { html, body { overflow-x: hidden; overflow-x: clip; } }
 
     /* type styles */
     .t-display-xl { font-family: var(--font-pixel); font-size: 64px; line-height: 72px; }
@@ -89,14 +92,15 @@
     .hero { height: 828px; overflow: hidden; }
     .hero .inner { height: 828px; }
     .hero-grid {
-      position: absolute; left: -36px; right: 36px; top: 0; bottom: 0;
+      position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); top: 0; bottom: 0;
+      background-position: center top;
       background-image:
         linear-gradient(to right, rgba(191, 194, 184, 0.2) 0.6px, transparent 0.6px),
         linear-gradient(to bottom, rgba(191, 194, 184, 0.2) 0.6px, transparent 0.6px);
       background-size: 5.33px 5.33px;
       pointer-events: none;
     }
-    .subway-line { position: absolute; left: 0; top: 640px; width: 1440px; height: 4px; display: flex; }
+    .subway-line { position: absolute; left: 50%; transform: translateX(-50%); top: 640px; width: 100vw; height: 4px; display: flex; }
     .subway-line span { flex: 1 1 240px; height: 4px; }
 
     .phone {
@@ -215,7 +219,7 @@
        Mobile (Figma: "Mobile web · Direction 1 hero + Direction 3 body", 390 wide)
        ===================================================================== */
     @media (max-width: 767px) {
-      .inner { width: 100%; }
+      .inner { width: 100%; margin-left: 0; }
 
       /* mobile type styles */
       .t-display-xl { font-size: 36px; line-height: 44px; }   /* myce/mobile/Display XL */
@@ -236,8 +240,8 @@
         display: flex; flex-direction: column; align-items: center;
         padding: 32px 20px 0; gap: 32px; isolation: isolate;
       }
-      .hero-grid { left: 0; right: 0; z-index: 0; }
-      .subway-line { width: 100%; top: 620px; z-index: 1; }
+      .hero-grid { left: 0; right: 0; width: auto; transform: none; z-index: 0; }
+      .subway-line { left: 0; width: 100%; transform: none; top: 620px; z-index: 1; }
 
       .bubble { position: relative; left: auto; top: auto; z-index: 2; }
       .bubble .message { font-size: 14px; line-height: 24px; }
