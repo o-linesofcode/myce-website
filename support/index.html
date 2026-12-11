@@ -6,6 +6,9 @@
   <title>myce — Support</title>
   <meta name="description" content="Get help with myce. Email hello@mycesocial.com.">
   <link rel="icon" type="image/svg+xml" href="../assets/bubble-right.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* Pixel Code (headings), shared with the privacy policy: /fonts at the repo root */
     @font-face {
@@ -98,9 +101,24 @@
     }
 
     footer a { margin-right: 16px; }
+    /* announcement bar: same as the homepage */
+    .announcement { background: #2960C8; color: #FFFFFF; font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+    .announcement .announcement-inner { height: 44px; padding: 0 24px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .announcement .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; flex: none; }
+    .announcement a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+    @media (max-width: 767px) { .announcement .announcement-inner { padding: 0 16px; } }
   </style>
 </head>
 <body>
+
+  <!-- Announcement bar (same as the homepage) -->
+  <div class="announcement">
+    <div class="announcement-inner">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Join other myce in nyc.</span>
+      <a href="https://mycesocial.com">Get the app!</a>
+    </div>
+  </div>
   <div class="page">
     <a class="home" href="/" aria-label="myce home">
       <img src="../assets/wordmark.svg" alt="myce">

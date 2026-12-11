@@ -78,9 +78,24 @@
       .lead { font-size: 18px; line-height: 28px; }
       th, td { padding: 8px 12px; }
     }
+    /* announcement bar: same as the homepage */
+    .announcement { background: #2960C8; color: #FFFFFF; font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+    .announcement .announcement-inner { height: 44px; padding: 0 24px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .announcement .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; flex: none; }
+    .announcement a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+    @media (max-width: 767px) { .announcement .announcement-inner { padding: 0 16px; } }
   </style>
 </head>
 <body>
+
+  <!-- Announcement bar (same as the homepage) -->
+  <div class="announcement">
+    <div class="announcement-inner">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Join other myce in nyc.</span>
+      <a href="https://mycesocial.com">Get the app!</a>
+    </div>
+  </div>
   <header class="nav">
     <div class="inner">
       <a href="/" aria-label="myce home">
