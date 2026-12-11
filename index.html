@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>myce — You’re one stop closer to great conversation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +320,62 @@
       .footer-bottom .social { order: 1; }
       .footer-bottom .legal { display: flex; flex-direction: column; gap: 8px; order: 2; }
     }
+    /* =====================================================================
+       Motion: plain CSS + a tiny IntersectionObserver, no libraries.
+       Only runs when JS is on (html.js) and the visitor hasn't asked for reduced motion,
+       so content is always visible without it.
+       ===================================================================== */
+    @media (prefers-reduced-motion: no-preference) {
+      /* hero, on load: the subway line draws left to right, bubbles pop in, phone rises */
+      .js .subway-line span { transform-origin: left center; animation: line-draw 420ms cubic-bezier(.2,.7,.2,1) both; }
+      .js .subway-line span:nth-child(1) { animation-delay: 100ms; }
+      .js .subway-line span:nth-child(2) { animation-delay: 220ms; }
+      .js .subway-line span:nth-child(3) { animation-delay: 340ms; }
+      .js .subway-line span:nth-child(4) { animation-delay: 460ms; }
+      .js .subway-line span:nth-child(5) { animation-delay: 580ms; }
+      .js .subway-line span:nth-child(6) { animation-delay: 700ms; }
+
+      .js .headline { animation: fade-up 600ms cubic-bezier(.2,.7,.2,1) both; }
+      .js .phone    { animation: rise 800ms cubic-bezier(.2,.7,.2,1) 150ms both; }
+      .js .bubble   { animation: bubble-pop 450ms cubic-bezier(.3,1.4,.5,1) both; }
+      .js .bubble-1 { animation-delay: 500ms; }
+      .js .bubble-2 { animation-delay: 800ms; }
+      .js .bubble-3 { animation-delay: 1100ms; }
+      .js .bubble--left  .message { transform-origin: left bottom; }
+      .js .bubble--right .message { transform-origin: right bottom; }
+
+      /* sections fade up as they scroll into view (see the script at the end of the page) */
+      .js .reveal { opacity: 0; translate: 0 24px; transition: opacity 600ms ease, translate 600ms cubic-bezier(.2,.7,.2,1); }
+      .js .reveal.is-visible { opacity: 1; translate: 0 0; }
+
+      /* loop graphic: the track draws itself, then the stops and labels appear */
+      .js .loop-graphic .track { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms cubic-bezier(.4,0,.2,1); }
+      .js .loop-graphic.is-visible .track { stroke-dashoffset: 0; }
+      .js .loop-graphic .track:nth-of-type(2) { transition-delay: 250ms; }
+      .js .loop-graphic .track:nth-of-type(3) { transition-delay: 500ms; }
+      .js .loop-graphic .track:nth-of-type(4) { transition-delay: 750ms; }
+      .js .loop-graphic .track:nth-of-type(5) { transition-delay: 900ms; }
+      .js .loop-graphic .track:nth-of-type(6) { transition-delay: 1000ms; }
+      .js .loop-graphic .stop, .js .loop-graphic .arrow,
+      .js .loop-graphic .station, .js .loop-graphic .stop-num { opacity: 0; transition: opacity 400ms ease 1000ms; }
+      .js .loop-graphic.is-visible .stop, .js .loop-graphic.is-visible .arrow,
+      .js .loop-graphic.is-visible .station, .js .loop-graphic.is-visible .stop-num { opacity: 1; }
+
+      /* hover */
+      .step-image img { transition: scale 500ms cubic-bezier(.2,.7,.2,1); }
+      .step:hover .step-image img { scale: 1.03; }
+      .card { transition: translate 250ms ease, box-shadow 250ms ease; }
+      .card:hover { translate: 0 -4px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08); }
+      .badge img { transition: translate 200ms ease; }
+      .badge:hover img { translate: 0 -2px; }
+      .social a { transition: opacity 200ms ease; }
+      .social a:hover { opacity: 0.7; }
+    }
+
+    @keyframes line-draw  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes fade-up    { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes rise       { from { opacity: 0; translate: 0 48px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes bubble-pop { from { opacity: 0; scale: 0.85; translate: 0 8px; } to { opacity: 1; scale: 1; translate: 0 0; } }
   </style>
 </head>
 <body>
@@ -401,10 +458,10 @@
     <!-- How myce works -->
     <section class="how">
       <div class="inner">
-        <h2 class="t-display">How myce works:</h2>
+        <h2 class="t-display reveal">How myce works:</h2>
 
         <div class="steps">
-          <article class="step step-1">
+          <article class="step step-1 reveal">
             <div class="step-text">
               <span class="t-label step-num">01</span>
               <h3 class="t-heading">Events</h3>
@@ -416,7 +473,7 @@
           </article>
           <div class="divider" role="presentation"></div>
 
-          <article class="step">
+          <article class="step reveal">
             <div class="step-text padded">
               <span class="t-label step-num">02</span>
               <h3 class="t-heading">Matchmaking with care</h3>
@@ -428,7 +485,7 @@
           </article>
           <div class="divider" role="presentation"></div>
 
-          <article class="step">
+          <article class="step reveal">
             <div class="step-text">
               <span class="t-label step-num">03</span>
               <h3 class="t-heading">Show up!</h3>
@@ -440,7 +497,7 @@
           </article>
           <div class="divider" role="presentation"></div>
 
-          <article class="step">
+          <article class="step reveal">
             <div class="step-text">
               <span class="t-label step-num">04</span>
               <h3 class="t-heading">Remix</h3>
@@ -458,32 +515,32 @@
     <!-- Statement -->
     <section class="statement">
       <div class="inner">
-        <p class="t-display">myce – aka mycelium, aka the root-like branching of fungus, aka the in between to strangers and friends – <span class="muted">isn’t the main character.</span> <span class="accent">You are.</span></p>
+        <p class="t-display reveal">myce – aka mycelium, aka the root-like branching of fungus, aka the in between to strangers and friends – <span class="muted">isn’t the main character.</span> <span class="accent">You are.</span></p>
       </div>
     </section>
 
     <!-- Loop graphic -->
     <section class="loop">
       <div class="inner">
-        <div class="loop-graphic" role="img" aria-label="The myce loop: 1 Events, 2 Matchmaking with care, 3 Show up!, 4 Remix">
+        <div class="loop-graphic reveal-loop" role="img" aria-label="The myce loop: 1 Events, 2 Matchmaking with care, 3 Show up!, 4 Remix">
           <svg width="1080" height="390" viewBox="0 0 1080 390" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <!-- track (14px strokes) -->
-            <path d="M120 190 A120 120 0 0 1 240 70 H480" stroke="#8E5C33" stroke-width="14"/>
-            <path d="M480 70 H720 A120 120 0 0 1 840 190" stroke="#0062CF" stroke-width="14"/>
-            <path d="M840 190 A120 120 0 0 1 720 310 H480" stroke="#D82233" stroke-width="14"/>
-            <path d="M480 310 H240 A120 120 0 0 1 120 190" stroke="#EB6800" stroke-width="14"/>
-            <path d="M840 190 H1080" stroke="#D82233" stroke-width="14"/>
-            <path d="M1080 150 V230" stroke="#D82233" stroke-width="14"/>
+            <path class="track" pathLength="1" d="M120 190 A120 120 0 0 1 240 70 H480" stroke="#8E5C33" stroke-width="14"/>
+            <path class="track" pathLength="1" d="M480 70 H720 A120 120 0 0 1 840 190" stroke="#0062CF" stroke-width="14"/>
+            <path class="track" pathLength="1" d="M840 190 A120 120 0 0 1 720 310 H480" stroke="#D82233" stroke-width="14"/>
+            <path class="track" pathLength="1" d="M480 310 H240 A120 120 0 0 1 120 190" stroke="#EB6800" stroke-width="14"/>
+            <path class="track" pathLength="1" d="M840 190 H1080" stroke="#D82233" stroke-width="14"/>
+            <path class="track" pathLength="1" d="M1080 150 V230" stroke="#D82233" stroke-width="14"/>
             <!-- direction arrows -->
-            <path d="M300 63 L314 70 L300 77 Z" fill="#000000"/>
-            <path d="M660 63 L674 70 L660 77 Z" fill="#000000"/>
-            <path d="M674 303 L660 310 L674 317 Z" fill="#000000"/>
-            <path d="M314 303 L300 310 L314 317 Z" fill="#000000"/>
+            <path class="arrow" d="M300 63 L314 70 L300 77 Z" fill="#000000"/>
+            <path class="arrow" d="M660 63 L674 70 L660 77 Z" fill="#000000"/>
+            <path class="arrow" d="M674 303 L660 310 L674 317 Z" fill="#000000"/>
+            <path class="arrow" d="M314 303 L300 310 L314 317 Z" fill="#000000"/>
             <!-- stops (44px) -->
-            <circle cx="120" cy="190" r="22" fill="#8E5C33"/>
-            <circle cx="480" cy="70"  r="22" fill="#0062CF"/>
-            <circle cx="840" cy="190" r="22" fill="#D82233"/>
-            <circle cx="480" cy="310" r="22" fill="#EB6800"/>
+            <circle class="stop" cx="120" cy="190" r="22" fill="#8E5C33"/>
+            <circle class="stop" cx="480" cy="70"  r="22" fill="#0062CF"/>
+            <circle class="stop" cx="840" cy="190" r="22" fill="#D82233"/>
+            <circle class="stop" cx="480" cy="310" r="22" fill="#EB6800"/>
           </svg>
 
           <span class="station t-station right st-1">Events</span>
@@ -503,15 +560,15 @@
     <section class="cards">
       <div class="inner">
         <div class="card-list">
-          <div class="card">
+          <div class="card reveal">
             <h3 class="t-heading">myce in your neighborhood</h3>
             <p class="t-body">myce relies on your neighborhood’s infrastructure because we believe community starts close to home! We’re constantly on the lookout for the next spot to hang out at as myce wants to connect you to what’s happening in your neighborhood.</p>
           </div>
-          <div class="card card--red">
+          <div class="card card--red reveal">
             <h3 class="t-heading">Are you a thirdspace?</h3>
             <p class="t-body">Looking to get the word out about your events? Looking for community? Help myce host your event so you can connect with your neighbors!</p>
           </div>
-          <div class="card">
+          <div class="card reveal">
             <h3 class="t-heading">Who is myce?</h3>
             <p class="t-body">myce is invested in the future of <strong>your</strong> community. myce is the host and matchmaker who is determined to create a comfortable space where you can show up as your authentic self. If you don’t find yourself vibing with your first match, myce will remix and rematch just for you!</p>
           </div>
@@ -523,7 +580,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="inner">
-      <div class="footer-top">
+      <div class="footer-top reveal">
         <div class="footer-contact">
           <p class="t-body-l">Interested in supporting or collaborating with myce? Connect with myce’s team at:</p>
           <a class="t-title" href="mailto:hello@mycesocial.com">hello@mycesocial.com</a>
@@ -560,5 +617,18 @@
     </div>
   </footer>
 
+  <script>
+    // Fade sections in as they scroll into view. Runs once per element.
+    (function () {
+      var els = document.querySelectorAll(".reveal, .reveal-loop");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
